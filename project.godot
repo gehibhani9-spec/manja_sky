@@ -1,0 +1,93 @@
+[application]
+config/name="Manja Sky"
+config/description="3D Kite Fighting — Cut or Be Cut"
+run/main_scene="res://scenes/MainMenu.tscn"
+config/icon="res://assets/icons/icon.png"
+
+[rendering]
+environment/defaults/default_environment="res://scenes/sky/DefaultEnvironment.tres"
+environment/defaults/sky="res://scenes/sky/ProceduralSky.tres"
+renderer/rendering_method="forward_plus"
+renderer/rendering_device="vulkan"
+renderer/shader_quality="high"
+renderer/texture_filter/default_filter="linear_mipmap"
+renderer/texture_filter/anisotropic_filter_level=4
+renderer/lights_and_shadows/use_shadow_cascades=true
+renderer/lights_and_shadows/shadow_atlas_size=4096
+renderer/lights_and_shadows/directional_shadow/size=0.5
+renderer/lights_and_shadows/directional_shadow/count=4
+renderer/lights_and_shadows/directional_shadow/bias=0.005
+renderer/lights_and_shadows/directional_shadow/normal_bias=0.1
+renderer/lights_and_shadows/contact_shadows/enabled=true
+renderer/lights_and_shadows/contact_shadows/length=0.5
+renderer/reflections/screen_space_roughness_limiter=enabled
+renderer/reflections/screen_space_reflection=enabled
+renderer/reflections/screen_space_reflection/roughness_threshold=0.2
+renderer/reflections/screen_space_reflection/max_steps=64
+renderer/reflections/screen_space_reflection/fade_in=0.1
+renderer/reflections/screen_space_reflection/fade_out=10.0
+renderer/environment/ssao/enabled=true
+renderer/environment/ssao/radius=0.5
+renderer/environment/ssao/intensity=1.2
+renderer/environment/ssao/direct_light_affect=0.5
+renderer/environment/ssao/quality=2
+renderer/environment/ssil/enabled=true
+renderer/environment/sdfgi/enabled=false
+renderer/environment/volumetric_fog/enabled=true
+renderer/environment/volumetric_fog/voxel_size=2.0
+renderer/environment/volumetric_fog/albedo=0.9
+renderer/environment/volumetric_fog/emission=0.1
+renderer/environment/volumetric_fog/temporal_reprojection=true
+renderer/environment/adjustments/enabled=true
+renderer/environment/adjustments/contrast=1.1
+renderer/environment/adjustments/saturation=1.15
+renderer/environment/tonemap/mode="aces_fitted"
+renderer/environment/tonemap/exposure=1.0
+renderer/environment/tonemap/white=5.0
+renderer/environment/bloom/enabled=true
+renderer/environment/bloom/intensity=0.15
+renderer/environment/bloom/threshold=1.0
+renderer/environment/bloom/scale=0.8
+renderer/environment/bloom/mix_mode="add"
+renderer/environment/bloom/bicubic_upscale=true
+renderer/environment/lens_flare/enabled=true
+renderer/environment/lens_flare/threshold=1.5
+renderer/environment/lens_flare/scale=0.5
+renderer/environment/depth_of_field/enabled=true
+renderer/environment/depth_of_field/far_distance=100.0
+renderer/environment/depth_of_field/far_transition=50.0
+renderer/environment/depth_of_field/near_distance=0.5
+renderer/environment/depth_of_field/near_transition=1.0
+renderer/environment/depth_of_field/blur_far_amount=2.0
+renderer/environment/depth_of_field/blur_near_amount=1.0
+renderer/environment/depth_of_field/bokeh_shape="hexagon"
+renderer/environment/motion_blur/enabled=true
+renderer/environment/motion_blur/max_velocity=16.0
+
+[physics]
+physics/3d/physics_engine="GodotPhysics"
+physics/common/physics_ticks_per_second=60
+physics/3d/solver_iterations=8
+
+[input]
+input_map/LeftStickX = { "deadzone": 0.2, "events": [ { "type": "JoyAxis", "axis": 0 } ] }
+input_map/LeftStickY = { "deadzone": 0.2, "events": [ { "type": "JoyAxis", "axis": 1 } ] }
+input_map/RightStickX = { "deadzone": 0.2, "events": [ { "type": "JoyAxis", "axis": 2 } ] }
+input_map/RightStickY = { "deadzone": 0.2, "events": [ { "type": "JoyAxis", "axis": 3 } ] }
+input_map/SawGesture = { "events": [ { "type": "Key", "keycode": 32 } ] }
+input_map/LineOut = { "events": [ { "type": "Key", "keycode": 87 } ] }
+input_map/LineIn = { "events": [ { "type": "Key", "keycode": 83 } ] }
+input_map/Brake = { "events": [ { "type": "Key", "keycode": 16 } ] }
+input_map/PhotoMode = { "events": [ { "type": "Key", "keycode": 80 } ] }
+
+[autoload]
+Skyward="*res://autoload/Skyward.gd"
+NetworkManager="*res://autoload/NetworkManager.gd"
+AudioManager="*res://autoload/AudioManager.gd"
+InputManager="*res://autoload/InputManager.gd"
+GameSettings="*res://autoload/GameSettings.gd"
+
+[rendering]
+vram_compression/import_etc2=true
+vram_compression/import_astc=true
+vram_compression/import_bc7=true

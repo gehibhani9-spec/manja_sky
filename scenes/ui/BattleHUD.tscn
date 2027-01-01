@@ -1,0 +1,151 @@
+[gd_scene load_steps=8 format=3 uid://unique_id_14]
+
+[ext_resource type="Script" path="res://scripts/ui/BattleHUD.gd" id="1"]
+[ext_resource type="PackedScene" path="res://scenes/ui/TensionIndicator.tscn" id="2"]
+[ext_resource type="PackedScene" path="res://scenes/ui/CutMeter.tscn" id="3"]
+
+[node name="BattleHUD" type="CanvasLayer"]
+script = ExtResource("1")
+
+[node name="TopBar" type="HBoxContainer" parent="."]
+anchors_preset = 7
+offset_top = 10
+offset_bottom = -80
+offset_left = 10
+offset_right = -10
+theme_override_constants = { "separation": 15 }
+
+[node name="MapName" type="Label" parent="TopBar"]
+text = "आसमान"
+font_size = 18
+theme_override_colors = { "font_color": Color(1, 1, 1, 0.9), "font_outline_color": Color(0, 0, 0, 0.8) }
+
+[node name="ManjaName" type="Label" parent="TopBar"]
+text = "मांझा"
+font_size = 16
+theme_override_colors = { "font_color": Color(1, 0.84, 0.0, 0.9), "font_outline_color": Color(0, 0, 0, 0.8) }
+
+[node name="Timer" type="Label" parent="TopBar"]
+horizontal_alignment = 2
+text = "05:00"
+font_size = 24
+theme_override_colors = { "font_color": Color(1, 1, 1, 1), "font_outline_color": Color(0, 0, 0, 0.8) }
+
+[node name="RankIcon" type="TextureRect" parent="TopBar"]
+custom_minimum_size = Vector2(40, 40)
+stretch_mode = 2
+
+[node name="BottomLeft" type="VBoxContainer" parent="."]
+anchors_preset = 9
+offset_bottom = -10
+offset_left = 10
+theme_override_constants = { "separation": 10 }
+
+[node name="TensionIndicator" parent="BottomLeft"]
+instance = ExtResource("2")
+
+[node name="CutMeter" parent="BottomLeft"]
+instance = ExtResource("3")
+
+[node name="BottomRight" type="VBoxContainer" parent="."]
+anchors_preset = 12
+offset_bottom = -10
+offset_right = -10
+theme_override_constants = { "separation": 10 }
+
+[node name="CutCounter" type="HBoxContainer" parent="BottomRight"]
+theme_override_constants = { "separation": 5 }
+
+[node name="CutIcon" type="TextureRect" parent="CutCounter"]
+custom_minimum_size = Vector2(24, 24)
+texture = PlaceholderTextureRect { }
+
+[node name="CutCount" type="Label" parent="CutCounter"]
+text = "काट: 0"
+font_size = 18
+theme_override_colors = { "font_color": Color(1, 0.3, 0.2, 1), "font_outline_color": Color(0, 0, 0, 0.8) }
+
+[node name="LineHealth" type="ProgressBar" parent="BottomRight"]
+min_value = 0.0
+max_value = 1.0
+value = 1.0
+custom_minimum_size = Vector2(150, 12)
+theme_override_styles = {
+	"background": StyleBoxFlat { bg_color = Color(0, 0, 0, 0.5), corner_radius_top_left = 6, corner_radius_top_right = 6, corner_radius_bottom_left = 6, corner_radius_bottom_right = 6 },
+	"fill": StyleBoxFlat { bg_color = Color(0.2, 1, 0.3, 1), corner_radius_top_left = 6, corner_radius_top_right = 6, corner_radius_bottom_left = 6, corner_radius_bottom_right = 6 }
+}
+
+[node name="Altitude" type="Label" parent="BottomRight"]
+text = "ऊंचाई: 100m"
+font_size = 14
+horizontal_alignment = 2
+theme_override_colors = { "font_color": Color(1, 1, 1, 0.8), "font_outline_color": Color(0, 0, 0, 0.8) }
+
+[node name="WindIndicator" type="Control" parent="."]
+anchors_preset = 10
+offset_top = 100
+offset_bottom = -100
+offset_left = -80
+offset_right = 80
+
+[node name="WindArrow" type="TextureRect" parent="WindIndicator"]
+anchors_preset = 15
+custom_minimum_size = Vector2(60, 60)
+texture = PlaceholderTextureRect { }
+
+[node name="WindSpeed" type="Label" parent="WindIndicator"]
+anchors_preset = 14
+offset_bottom = -5
+horizontal_alignment = 1
+text = "6 m/s"
+font_size = 12
+theme_override_colors = { "font_color": Color(1, 1, 1, 0.7), "font_outline_color": Color(0, 0, 0, 0.8) }
+
+[node name="EventLog" type="VBoxContainer" parent="."]
+anchors_preset = 6
+offset_top = 120
+offset_bottom = -120
+offset_right = -10
+theme_override_constants = { "separation": 5 }
+
+[node name="XPGain" type="Label" parent="."]
+anchors_preset = 10
+offset_bottom = -150
+horizontal_alignment = 1
+visible = false
+text = "+200 XP"
+font_size = 24
+theme_override_colors = { "font_color": Color(1, 0.84, 0.0, 1), "font_outline_color": Color(0, 0, 0, 1) }
+
+[node name="MatchResult" type="Panel" parent="."]
+anchors_preset = 15
+visible = false
+theme_override_styles = { "panel": StyleBoxFlat { bg_color = Color(0.1, 0.08, 0.12, 0.95), corner_radius_top_left = 16, corner_radius_top_right = 16, corner_radius_bottom_left = 16, corner_radius_bottom_right = 16 } }
+
+[node name="ResultContent" type="VBoxContainer" parent="MatchResult"]
+anchors_preset = 15
+offset_left = 40
+offset_top = 40
+offset_right = -40
+offset_bottom = -40
+theme_override_constants = { "separation": 15 }
+
+[node name="ResultTitle" type="Label" parent="ResultContent"]
+text = "परिणाम"
+horizontal_alignment = 1
+font_size = 32
+theme_override_colors = { "font_color": Color(1, 0.84, 0.0, 1) }
+
+[node name="ResultStats" type="GridContainer" parent="ResultContent"]
+columns = 2
+theme_override_constants = { "h_separation": 20, "v_separation": 10 }
+
+[node name="BtnRematch" type="Button" parent="ResultContent"]
+text = "फिर से लड़ें"
+custom_minimum_size = Vector2(0, 50)
+theme_override_font_sizes = { "font_size": 18 }
+
+[node name="BtnMenu" type="Button" parent="ResultContent"]
+text = "मेनू पर जाएँ"
+custom_minimum_size = Vector2(0, 50)
+theme_override_font_sizes = { "font_size": 18 }

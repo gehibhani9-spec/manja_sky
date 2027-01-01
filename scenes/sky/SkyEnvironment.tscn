@@ -1,0 +1,49 @@
+[gd_scene load_steps=5 format=3 uid://unique_id_13]
+
+[ext_resource type="Script" path="res://scripts/sky/SkyEnvironment.gd" id="1"]
+[ext_resource type="Shader" path="res://shaders/sky_atmosphere.shader" id="2"]
+[ext_resource type="Texture2D" path="res://assets/textures/stars.png" id="3"]
+[ext_resource type="Texture3D" path="res://assets/textures/scattering_lut.tex" id="4"]
+
+[node name="SkyEnvironment" type="WorldEnvironment"]
+script = ExtResource("1")
+
+[node name="Sky" type="Sky" parent="."]
+material = ShaderMaterial {
+	shader = ExtResource("2")
+	shader_parameters = {
+		"time": 0.0,
+		"sun_angle": 0.5,
+		"sun_direction": Vector3(0, 1, 0),
+		"moon_direction": Vector3(0, -1, 0),
+		"exposure": 1.0,
+		"turbidity": 2.0,
+		"ground_albedo": 0.3,
+		"stars_enabled": true,
+		"star_texture": ExtResource("3"),
+		"star_brightness": 1.0
+	}
+}
+
+[node name="VolumetricFog" type="VolumetricFog" parent="."]
+density = 0.1
+albedo = Color(0.9, 0.85, 0.8, 1)
+emission = Color(0.1, 0.05, 0.02, 1)
+noise_strength = 0.3
+noise_scale = 10.0
+height_fog_enabled = true
+height_fog_min_height = -50.0
+height_fog_max_height = 200.0
+height_fog_density = 0.05
+
+[node name="DirectionalLight3D" type="DirectionalLight3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0, 0)
+light_color = Color(1, 0.95, 0.85, 1)
+light_energy = 2.0
+light_size = 0.53
+light_specular = 0.5
+shadow_enabled = true
+shadow_max_distance = 500.0
+shadow_normal_bias = 0.1
+shadow_bias = 0.005
+shadow_cull_mode = 1

@@ -1,0 +1,40 @@
+[gd_scene load_steps=3 format=3 uid://unique_id_6]
+
+[ext_resource type="Script" path="res://scripts/line/IntersectionFX.gd" id="1"]
+[ext_resource type="Shader" path="res://shaders/intersection.shader" id="2"]
+
+[node name="IntersectionFX" type="Node3D"]
+script = ExtResource("1")
+
+[node name="CrossMarker" type="MeshInstance3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0, 0)
+mesh = QuadMesh {
+	size = Vector2(0.5, 0.5)
+}
+material_override = ShaderMaterial {
+	shader = ExtResource("2")
+	shader_parameters = {
+		"time": 0.0,
+		"angle": 0.0,
+		"intensity": 1.0
+	}
+}
+visible = false
+
+[node name="CrossParticles" type="GPUParticles3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0, 0)
+emitting = false
+amount = 20
+lifetime = 0.5
+one_shot = true
+explosiveness = 1.0
+spread = 1.0
+initial_velocity = 3.0
+gravity = Vector3(0, -1, 0)
+scale = 0.2
+scale_curve = Curve {
+	points = [Vector2(0, 1), Vector2(1, 0)]
+}
+color_ramp = Gradient {
+	colors = [Color(1, 1, 1, 0.8), Color(1, 0.5, 0.1, 0.0)]
+}

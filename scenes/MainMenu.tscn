@@ -1,0 +1,104 @@
+[gd_scene load_steps=12 format=3 uid://unique_id_9]
+
+[ext_resource type="Script" path="res://scripts/ui/MainMenu.gd" id="1"]
+[ext_resource type="PackedScene" path="res://scenes/ui/ManjaSelector.tscn" id="2"]
+[ext_resource type="PackedScene" path="res://scenes/ui/MapSelector.tscn" id="3"]
+[ext_resource type="PackedScene" path="res://scenes/ui/KiteCustomizer.tscn" id="4"]
+[ext_resource type="PackedScene" path="res://scenes/ui/SettingsMenu.tscn" id="5"]
+[ext_resource type="PackedScene" path="res://scenes/sky/SkyPreview.tscn" id="6"]
+[ext_resource type="Texture2D" path="res://assets/ui/logo.png" id="7"]
+[ext_resource type="AudioStream" path="res://assets/audio/bgm_menu.ogg" id="8"]
+[ext_resource type="Shader" path="res://shaders/ui_background.shader" id="9"]
+
+[node name="MainMenu" type="Control"]
+script = ExtResource("1")
+
+[node name="Background" type="ColorRect" parent="."]
+anchors_preset = 15
+color = Color(0.05, 0.05, 0.1, 1)
+material = ShaderMaterial {
+	shader = ExtResource("9")
+	shader_parameters = {
+		"time": 0.0,
+		"color_a": Color(0.1, 0.05, 0.15, 1),
+		"color_b": Color(0.02, 0.02, 0.08, 1)
+	}
+}
+
+[node name="SkyPreview" parent="."]
+instance = ExtResource("6")
+
+[node name="Logo" type="TextureRect" parent="."]
+anchors_preset = 7
+offset_top = 80
+offset_bottom = -180
+offset_left = -200
+offset_right = 200
+texture = ExtResource("7")
+stretch_mode = 2
+
+[node name="MenuButtons" type="VBoxContainer" parent="."]
+anchors_preset = 10
+offset_top = 120
+offset_bottom = -80
+offset_left = -150
+offset_right = 150
+theme_override_constants = { "separation": 15 }
+
+[node name="BtnSolo" type="Button" parent="MenuButtons"]
+text = "अकेले उड़ें (Solo)"
+custom_minimum_size = Vector2(300, 60)
+theme_override_font_sizes = { "font_size": 22 }
+
+[node name="BtnMultiplayer" type="Button" parent="MenuButtons"]
+text = "साझा आसमान (Multiplayer)"
+custom_minimum_size = Vector2(300, 60)
+theme_override_font_sizes = { "font_size": 22 }
+
+[node name="BtnPractice" type="Button" parent="MenuButtons"]
+text = "अभ्यास (Practice)"
+custom_minimum_size = Vector2(300, 60)
+theme_override_font_sizes = { "font_size": 22 }
+
+[node name="BtnCustomize" type="Button" parent="MenuButtons"]
+text = "पतंग सजाएँ (Customize)"
+custom_minimum_size = Vector2(300, 60)
+theme_override_font_sizes = { "font_size": 22 }
+
+[node name="BtnSettings" type="Button" parent="MenuButtons"]
+text = "सेटिंग्स (Settings)"
+custom_minimum_size = Vector2(300, 60)
+theme_override_font_sizes = { "font_size": 22 }
+
+[node name="BottomInfo" type="HBoxContainer" parent="."]
+anchors_preset = 12
+offset_bottom = -20
+offset_left = 20
+offset_right = -20
+
+[node name="VersionLabel" type="Label" parent="BottomInfo"]
+text = "Manja Sky v1.0.0"
+font_size = 12
+theme_override_colors = { "font_color": Color(1, 1, 1, 0.5) }
+
+[node name="RankLabel" type="Label" parent="BottomInfo"]
+horizontal_alignment = 2
+text = "रैंक: कांस्य"
+font_size = 14
+theme_override_colors = { "font_color": Color(0.8, 0.5, 0.2, 1) }
+
+[node name="ManjaSelector" parent="."]
+instance = ExtResource("2")
+visible = false
+
+[node name="MapSelector" parent="."]
+instance = ExtResource("3")
+visible = false
+
+[node name="KiteCustomizer" parent="."]
+instance = ExtResource("4")
+visible = false
+
+[node name="SettingsMenu" parent="."]
+instance = ExtResource("5")
+visible = false

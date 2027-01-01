@@ -1,0 +1,44 @@
+[gd_scene load_steps=15 format=3 uid://unique_id_12]
+
+[ext_resource type="Script" path="res://scripts/Battle.gd" id="1"]
+[ext_resource type="PackedScene" path="res://scenes/kites/PlayerKite.tscn" id="2"]
+[ext_resource type="PackedScene" path="res://scenes/kites/RemoteKite.tscn" id="3"]
+[ext_resource type="PackedScene" path="res://scenes/kites/AIOpponent.tscn" id="4"]
+[ext_resource type="PackedScene" path="res://scenes/sky/SkyEnvironment.tscn" id="5"]
+[ext_resource type="PackedScene" path="res://scenes/ui/BattleHUD.tscn" id="6"]
+[ext_resource type="PackedScene" path="res://scenes/ui/PhotoMode.tscn" id="7"]
+[ext_resource type="PackedScene" path="res://scenes/ui/PauseMenu.tscn" id="8"]
+[ext_resource type="Script" path="res://scripts/physics/wind_field.gd" id="9"]
+[ext_resource type="Script" path="res://scripts/combat/cutting_logic.gd" id="10"]
+[ext_resource type="Script" path="res://scripts/ai/behavior_tree.gd" id="11"]
+[ext_resource type="Script" path="res://scripts/ai/archetypes.gd" id="12"]
+[ext_resource type="PackedScene" path="res://scenes/effects/CutEffect.tscn" id="13"]
+[ext_resource type="PackedScene" path="res://scenes/effects/KiteFall.tscn" id="14"]
+
+[node name="Battle" type="Node3D"]
+script = ExtResource("1")
+
+[node name="WorldEnvironment" parent="."]
+instance = ExtResource("5")
+
+[node name="WindField" parent="."]
+script = ExtResource("9")
+
+[node name="CuttingLogic" parent="."]
+script = ExtResource("10")
+
+[node name="PlayerKite" parent="."]
+instance = ExtResource("2")
+
+[node name="Opponents" type="Node3D" parent="."]
+
+[node name="Effects" type="Node3D" parent="."]
+
+[node name="HUD" parent="."]
+instance = ExtResource("6")
+
+[node name="PhotoMode" parent="."]
+instance = ExtResource("7")
+
+[node name="PauseMenu" parent="."]
+instance = ExtResource("8")

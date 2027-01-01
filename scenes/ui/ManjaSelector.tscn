@@ -1,0 +1,81 @@
+[gd_scene load_steps=5 format=3 uid://unique_id_10]
+
+[ext_resource type="Script" path="res://scripts/ui/ManjaSelector.gd" id="1"]
+[ext_resource type="Texture2D" path="res://assets/ui/manja_bg.png" id="2"]
+
+[node name="ManjaSelector" type="CanvasLayer"]
+script = ExtResource("1")
+visible = false
+
+[node name="Panel" type="Panel" parent="."]
+anchors_preset = 15
+offset_left = 50
+offset_top = 50
+offset_right = -50
+offset_bottom = -50
+theme_override_styles = { "panel": StyleBoxFlat { bg_color = Color(0.1, 0.08, 0.12, 0.95), corner_radius_top_left = 12, corner_radius_top_right = 12, corner_radius_bottom_left = 12, corner_radius_bottom_right = 12, border_width = 2, border_color = Color(0.5, 0.3, 0.1, 1) } }
+
+[node name="Title" type="Label" parent="Panel"]
+anchors_preset = 7
+offset_top = 20
+offset_bottom = -60
+offset_left = 20
+offset_right = -20
+text = "अपनी मांझा चुनें"
+horizontal_alignment = 1
+font_size = 28
+theme_override_colors = { "font_color": Color(1, 0.84, 0.0, 1), "font_outline_color": Color(0, 0, 0, 1) }
+
+[node name="ManjaList" type="ScrollContainer" parent="Panel"]
+anchors_preset = 15
+offset_top = 80
+offset_bottom = 100
+offset_left = 20
+offset_right = -20
+
+[node name="ManjaContainer" type="VBoxContainer" parent="ManjaList"]
+theme_override_constants = { "separation": 10 }
+
+[node name="ModeToggle" type="HBoxContainer" parent="Panel"]
+anchors_preset = 14
+offset_bottom = 20
+offset_left = 20
+offset_right = -20
+theme_override_constants = { "separation": 20 }
+
+[node name="ModeLabel" type="Label" parent="ModeToggle"]
+text = "मोड:"
+font_size = 18
+theme_override_colors = { "font_color": Color(1, 1, 1, 0.9) }
+
+[node name="BtnPureFlight" type="Button" parent="ModeToggle"]
+text = "शुद्ध उड़ान"
+custom_minimum_size = Vector2(150, 40)
+theme_override_font_sizes = { "font_size": 16 }
+toggle_mode = true
+
+[node name="BtnManjaMode" type="Button" parent="ModeToggle"]
+text = "मांझा मोड"
+custom_minimum_size = Vector2(150, 40)
+theme_override_font_sizes = { "font_size": 16 }
+toggle_mode = true
+pressed = true
+
+[node name="BtnConfirm" type="Button" parent="Panel"]
+anchors_preset = 14
+offset_bottom = 20
+offset_left = -170
+offset_right = -20
+text = "उड़ान शुरू करें"
+custom_minimum_size = Vector2(140, 50)
+theme_override_font_sizes = { "font_size": 18 }
+disabled = true
+
+[node name="BtnBack" type="Button" parent="Panel"]
+anchors_preset = 14
+offset_bottom = 20
+offset_left = 20
+offset_right = -170
+text = "वापस"
+custom_minimum_size = Vector2(140, 50)
+theme_override_font_sizes = { "font_size": 18 }

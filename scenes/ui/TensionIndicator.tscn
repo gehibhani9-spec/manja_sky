@@ -1,0 +1,47 @@
+[gd_scene load_steps=3 format=3 uid://unique_id_7]
+
+[ext_resource type="Script" path="res://scripts/ui/TensionIndicator.gd" id="1"]
+[ext_resource type="Shader" path="res://shaders/ui_tension.shader" id="2"]
+
+[node name="TensionIndicator" type="CanvasLayer"]
+script = ExtResource("1")
+
+[node name="TensionBar" type="Control" parent="."]
+anchor_right = 1.0
+anchor_bottom = 1.0
+offset_right = -20
+offset_bottom = -20
+size = Vector2(120, 20)
+layout_mode = 3
+
+[node name="Background" type="Panel" parent="TensionBar"]
+anchors_preset = 15
+size = Vector2(120, 20)
+theme_override_constants = { "content_margin_top": 0, "content_margin_bottom": 0, "content_margin_left": 0, "content_margin_right": 0 }
+theme_override_styles = { "panel": StyleBoxFlat { bg_color = Color(0, 0, 0, 0.5), corner_radius_top_left = 4, corner_radius_top_right = 4, corner_radius_bottom_left = 4, corner_radius_bottom_right = 4 } }
+
+[node name="Fill" type="ProgressBar" parent="TensionBar"]
+anchors_preset = 15
+size = Vector2(116, 16)
+offset = Vector2(2, 2)
+min_value = 0.0
+max_value = 1.0
+value = 0.0
+theme_override_styles = { "fill": StyleBoxFlat { bg_color = Color(0.3, 0.6, 1, 1), corner_radius_top_left = 3, corner_radius_top_right = 3, corner_radius_bottom_left = 3, corner_radius_bottom_right = 3 } }
+
+[node name="ThresholdMarker" type="Control" parent="TensionBar"]
+anchors_preset = 15
+size = Vector2(2, 20)
+offset_left = 60  # 50% tension mark
+theme_override_styles = { "panel": StyleBoxFlat { bg_color = Color(1, 1, 1, 0.8) } }
+
+[node name="Label" type="Label" parent="TensionBar"]
+anchors_preset = 15
+size = Vector2(120, 18)
+offset_bottom = -22
+horizontal_alignment = 1
+vertical_alignment = 1
+text = "ढील / तनाव"
+font_size = 12
+theme_override_font_sizes = { "font_size": 12 }
+theme_override_colors = { "font_color": Color(1, 1, 1, 0.9), "font_outline_color": Color(0, 0, 0, 0.8) }

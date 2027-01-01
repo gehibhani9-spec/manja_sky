@@ -1,0 +1,96 @@
+[gd_scene load_steps=8 format=3 uid://unique_id_4]
+
+[ext_resource type="Script" path="res://scripts/kite/RemoteKite.gd" id="1"]
+[ext_resource type="Script" path="res://shaders/kite_pbr.shader" id="2"]
+[ext_resource type="PackedScene" path="res://scenes/line/LineRenderer.tscn" id="3"]
+[ext_resource type="PackedScene" path="res://scenes/line/IntersectionFX.tscn" id="4"]
+[ext_resource type="PackedScene" path="res://scenes/ui/TensionIndicator.tscn" id="5"]
+[ext_resource type="PackedScene" path="res://scenes/kites/FallingKite.tscn" id="6"]
+[ext_resource type="Script" path="res://scripts/kite/RemoteKite.gd" id="7"]
+
+[node name="RemoteKite" type="CharacterBody3D" groups=["remote_kite"]]
+script = ExtResource("7")
+
+[node name="KiteMesh" type="MeshInstance3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0, 0)
+mesh = PlaceholderMeshInstance3D { }
+material_override = ShaderMaterial {
+	shader = ExtResource("2")
+	shader_parameters = {
+		"use_textures": true,
+		"albedo_color": Color(1, 1, 1, 1),
+		"roughness_value": 0.8,
+		"metallic_value": 0.0,
+		"emission_strength": 0.0
+	}
+}
+
+[node name="BridlePoints" type="Node3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0, 0)
+
+[node name="BridleFL" type="Marker3D" parent="BridlePoints"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -0.15, 0.02, -0.15)
+
+[node name="BridleFR" type="Marker3D" parent="BridlePoints"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.15, 0.02, -0.15)
+
+[node name="BridleRL" type="Marker3D" parent="BridlePoints"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -0.15, 0.02, 0.15)
+
+[node name="BridleRR" type="Marker3D" parent="BridlePoints"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.15, 0.02, 0.15)
+
+[node name="LineAttach" type="Marker3D" parent="BridlePoints"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.02, 0)
+
+[node name="LineRenderer" parent="."]
+instance = ExtResource("3")
+
+[node name="GhostLineRenderer" parent="."]
+instance = ExtResource("3")
+
+[node name="IntersectionFX" parent="."]
+instance = ExtResource("4")
+
+[node name="Tail" type="GPUParticles3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0, 0.2)
+emitting = true
+amount = 80
+lifetime = 2.0
+one_shot = false
+explosiveness = 0.0
+spread = 0.5
+initial_velocity = 1.0
+gravity = Vector3(0, -2, 0)
+scale = 0.1
+scale_curve = Curve {
+	points = [Vector2(0, 1), Vector2(1, 0)]
+}
+color_ramp = Gradient {
+	colors = [Color(0.9, 0.3, 0.1, 0.3), Color(0.9, 0.3, 0.1, 0.0)]
+}
+
+[node name="NameLabel" type="Label3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 1.5, 0)
+text = "Player"
+horizontal_alignment = 1
+vertical_alignment = 1
+label_size = 2.0
+font_size = 24
+outline_size = 2
+material = ShaderMaterial {
+	shader = Shader {
+		code = """
+shader_type canvas_item;
+void fragment() {
+	COLOR = vec4(1.0, 1.0, 1.0, 1.0);
+	// Billboard handled by Label3D
+}
+"""
+	}
+}
+
+[node name="CollisionShape" type="CollisionShape3D" parent="."]
+shape = BoxShape3D {
+	size = Vector3(0.6, 0.1, 0.6)
+}

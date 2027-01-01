@@ -1,0 +1,86 @@
+[gd_scene load_steps=10 format=3 uid://unique_id_3]
+
+[ext_resource type="Script" path="res://scripts/physics/kite_aerodynamics.gd" id="1"]
+[ext_resource type="Script" path="res://scripts/physics/line_simulation.gd" id="2"]
+[ext_resource type="Script" path="res://shaders/kite_pbr.shader" id="3"]
+[ext_resource type="Script" path="res://shaders/manja_line.shader" id="4"]
+[ext_resource type="PackedScene" path="res://scenes/line/LineRenderer.tscn" id="5"]
+[ext_resource type="PackedScene" path="res://scenes/line/IntersectionFX.tscn" id="6"]
+[ext_resource type="PackedScene" path="res://scenes/ui/TensionIndicator.tscn" id="7"]
+[ext_resource type="PackedScene" path="res://scenes/ui/CutMeter.tscn" id="8"]
+[ext_resource type="Script" path="res://scripts/kite/PlayerKite.gd" id="9"]
+
+[node name="PlayerKite" type="CharacterBody3D" groups=["player_kite"]]
+script = ExtResource("9")
+
+[node name="KiteMesh" type="MeshInstance3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0, 0)
+mesh = PlaceholderMeshInstance3D { }
+skeleton = ""
+material_override = ShaderMaterial {
+	shader = ExtResource("3")
+	shader_parameters = {
+		"use_textures": true,
+		"albedo_color": Color(1, 1, 1, 1),
+		"roughness_value": 0.8,
+		"metallic_value": 0.0,
+		"emission_strength": 0.0
+	}
+}
+
+[node name="BridlePoints" type="Node3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0, 0)
+
+[node name="BridleFL" type="Marker3D" parent="BridlePoints"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -0.15, 0.02, -0.15)
+
+[node name="BridleFR" type="Marker3D" parent="BridlePoints"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.15, 0.02, -0.15)
+
+[node name="BridleRL" type="Marker3D" parent="BridlePoints"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -0.15, 0.02, 0.15)
+
+[node name="BridleRR" type="Marker3D" parent="BridlePoints"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.15, 0.02, 0.15)
+
+[node name="LineAttach" type="Marker3D" parent="BridlePoints"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.02, 0)
+
+[node name="LineRenderer" parent="."]
+instance = ExtResource("5")
+
+[node name="IntersectionFX" parent="."]
+instance = ExtResource("6")
+
+[node name="Tail" type="GPUParticles3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0, 0.2)
+emitting = true
+amount = 100
+lifetime = 2.0
+one_shot = false
+explosiveness = 0.0
+spread = 0.5
+initial_velocity = 1.0
+gravity = Vector3(0, -2, 0)
+scale = 0.1
+scale_curve = Curve {
+	points = [Vector2(0, 1), Vector2(1, 0)]
+}
+color_ramp = Gradient {
+	colors = [Color(0.9, 0.3, 0.1, 0.5), Color(0.9, 0.3, 0.1, 0.0)]
+}
+process_material = ParticleProcessMaterial {
+	color = Color(0.9, 0.3, 0.1, 0.5)
+	velocity_spread = Vector3(0.5, 0.5, 0.5)
+}
+
+[node name="TensionIndicator" parent="."]
+instance = ExtResource("7")
+
+[node name="CutMeter" parent="."]
+instance = ExtResource("8")
+
+[node name="CollisionShape" type="CollisionShape3D" parent="."]
+shape = BoxShape3D {
+	size = Vector3(0.6, 0.1, 0.6)
+}

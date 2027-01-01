@@ -1,0 +1,56 @@
+[gd_scene load_steps=3 format=3 uid://unique_id_8]
+
+[ext_resource type="Script" path="res://scripts/ui/CutMeter.gd" id="1"]
+[ext_resource type="Shader" path="res://shaders/ui_cutmeter.shader" id="2"]
+
+[node name="CutMeter" type="CanvasLayer"]
+script = ExtResource("1")
+visible = false
+
+[node name="MeterContainer" type="Control" parent="."]
+anchor_right = 1.0
+anchor_bottom = 1.0
+offset_right = -180
+offset_bottom = -100
+size = Vector2(120, 120)
+layout_mode = 3
+
+[node name="MeterBackground" type="Panel" parent="MeterContainer"]
+anchors_preset = 15
+size = Vector2(120, 120)
+theme_override_styles = { "panel": StyleBoxFlat { bg_color = Color(0, 0, 0, 0.3), corner_radius_top_left = 60, corner_radius_top_right = 60, corner_radius_bottom_left = 60, corner_radius_bottom_right = 60 } }
+
+[node name="MeterRing" type="ShaderMaterial" parent="MeterContainer"]
+shader = ExtResource("2")
+shader_parameters = {
+	"progress": 0.0,
+	"swipes": 0,
+	"max_swipes": 5,
+	"time": 0.0,
+	"color_base": Color(0.83, 0.54, 0.12, 1),
+	"color_fill": Color(1, 0.2, 0.1, 1)
+}
+
+[node name="SwipeCount" type="Label" parent="MeterContainer"]
+anchors_preset = 15
+size = Vector2(120, 40)
+offset_bottom = -50
+horizontal_alignment = 1
+vertical_alignment = 1
+text = "काटें: 0 / 5"
+font_size = 16
+theme_override_colors = { "font_color": Color(1, 1, 1, 1), "font_outline_color": Color(0, 0, 0, 0.8) }
+
+[node name="DirectionHint" type="Label" parent="MeterContainer"]
+anchors_preset = 15
+size = Vector2(120, 30)
+offset_bottom = -10
+horizontal_alignment = 1
+vertical_alignment = 1
+text = "डोर के लंबवत स्वाइप करें"
+font_size = 11
+theme_override_colors = { "font_color": Color(1, 1, 1, 0.7), "font_outline_color": Color(0, 0, 0, 0.8) }
+
+[node name="PerfectFlash" type="ColorRect" parent="MeterContainer"]
+anchors_preset = 15
+color = Color(1, 1, 1, 0)
