@@ -1,0 +1,24 @@
+name: Build Android APK
+  on: [push]
+  jobs:
+    build:
+      runs-on: ubuntu-latest
+      steps:
+        - uses: actions/checkout@v4
+        - uses: actions/setup-java@v4
+          with:
+            distribution: temurin
+            java-version: '17'
+        - name: Download Godot 4.3
+          run: wget -q https://github.com/godotengine/godot/releas
+  es/download/4.3-stable/Godot_v4.3-stable_linux.x86_64.zip &&
+  unzip -q Godot_v4.3-stable_linux.x86_64.zip
+        - name: Export APK
+          run: ./Godot_v4.3-stable_linux.x86_64 --headless
+  --export-release "Android" build/ManjaSky.apk
+        - name: Upload APK
+          uses: actions/upload-artifact@v4
+          with:
+            name: ManjaSky-apk
+            path: build/ManjaSky.apk
+            
